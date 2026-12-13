@@ -83,7 +83,7 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 Get the latest build from [Releases](https://github.com/Gl33ch3r/Wardrive/releases/latest):
 
 - **Android:** `Wardrive-<version>.apk`. Install it on the phone, or run `adb install -r Wardrive-<version>.apk`.
-- **Windows:** `WardriveViewer-<version>-win-x64.zip`. Unzip it, keep `map.html` next to `WardriveViewer.exe`, and run the exe. No .NET install is needed.
+- **Windows:** `WardriveViewer-<version>-win-x64.exe`. Download and run it. It's a single file and needs no .NET install.
 
 ## Connecting the Windows viewer
 
