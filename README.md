@@ -17,7 +17,7 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 - [Screenshots](#screenshots)
 - [Features](#features)
 - [Requirements](#requirements)
-- [Building](#building)
+- [Download](#download)
 - [Connecting the Windows viewer](#connecting-the-windows-viewer)
 - [Exports](#exports)
 - [Project layout](#project-layout)
@@ -76,59 +76,14 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 | To | You need |
 | --- | --- |
 | Run the Android app | Android 7.0 or later (API 24). Root only for the Linux engine. |
-| Build the Android app | JDK 21 and the Android SDK (compile SDK 37). Gradle 8.13 comes with the wrapper. |
 | Run the Windows viewer | Windows 10 version 1809 or later, with the [WebView2 runtime](https://developer.microsoft.com/microsoft-edge/webview2/) (already part of Windows 11). |
-| Build the Windows viewer | .NET 10 SDK |
 
-## Building
+## Download
 
-### Android
+Get the latest build from [Releases](https://github.com/Gl33ch3r/Wardrive/releases/latest):
 
-1. Create `local.properties` in the project root. This file isn't committed.
-
-   ```properties
-   sdk.dir=C\:\\Users\\you\\AppData\\Local\\Android\\Sdk
-
-   # Optional API keys
-   opencellid.key=YOUR_OPENCELLID_KEY   # cell tower locations
-   mapbox.token=YOUR_MAPBOX_TOKEN       # Mapbox tiles (OpenStreetMap is used without it)
-
-   # Optional release signing
-   release.storeFile=C:/path/to/release.keystore
-   release.storePassword=...
-   release.keyAlias=...
-   release.keyPassword=...
-   ```
-
-   Signing can also come from the `STRYKER_RELEASE_STORE_FILE`, `STRYKER_RELEASE_STORE_PASSWORD`, `STRYKER_RELEASE_KEY_ALIAS` and `STRYKER_RELEASE_KEY_PASSWORD` environment variables or `-P` properties.
-
-2. Build the release APK:
-
-   ```powershell
-   .\gradlew.bat assembleRelease
-   ```
-
-   `build-wardrive-release.cmd` runs the same build and picks up JDK 21 from `%USERPROFILE%\.jdks` if it's there. The APK is written to `build\outputs\apk\release\Wardrive-release.apk`. Without signing details, the APK is unsigned.
-
-3. Install it:
-
-   ```powershell
-   adb install -r build\outputs\apk\release\Wardrive-release.apk
-   ```
-
-### Windows
-
-```powershell
-# Build
-dotnet build windows\WindowsViewer\WindowsViewer.csproj -c Release
-
-# Self-contained single-file release in dist\windows\
-dotnet publish windows\WindowsViewer\WindowsViewer.csproj -c Release -r win-x64 `
-  --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-  -o dist\windows
-```
-
-When you share the viewer, ship `WardriveViewer.exe` together with `map.html`; the map won't load without it.
+- **Android:** `Wardrive-<version>.apk`. Install it on the phone, or run `adb install -r Wardrive-<version>.apk`.
+- **Windows:** `WardriveViewer-<version>-win-x64.zip`. Unzip it, keep `map.html` next to `WardriveViewer.exe`, and run the exe. No .NET install is needed.
 
 ## Connecting the Windows viewer
 
@@ -163,8 +118,7 @@ From **History**, a session can be exported as:
 ├── src/test/                        Unit tests
 ├── windows/WindowsViewer/           Windows viewer (WPF, .NET 10, WebView2 map)
 ├── web/                             Wardrive Atlas server (PHP + MySQL)
-├── docs/                            Design mockups
-└── build-wardrive-release.cmd       Signed release build
+└── docs/                            Design mockups and screenshots
 ```
 
 ## Legal
