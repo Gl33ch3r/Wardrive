@@ -48,11 +48,12 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 
 | | |
 | --- | --- |
-| **Survey** | Live map of Wi-Fi APs, BLE devices and cell towers with GPS positions. A heads-up panel shows the session timer, distance, GPS accuracy and live counts. |
-| **Hunt** | Pick a device and walk toward it. A gauge shows the signal strength and a zone (Hot, Warm, Cool or Cold). Optional beeps get faster as the signal gets stronger, and vibration is available too. |
-| **Intelligence** | Flags Bluetooth trackers that stay with you over distance and time, plus rogue or spoofed access points. Every finding has a one-tap **Hunt it** action. |
+| **Survey** | Live map of Wi-Fi APs, BLE devices and cell towers with GPS positions. A one-line status bar shows the session timer, distance, GPS accuracy and live counts. The device list has signal bars and one-tap type filters with counts. |
+| **Drive Mode** | A landscape dashboard for a car mount: huge counts, a heading-up map and one big Stop button. New alerts turn the screen red and are spoken aloud. Open it with the car button next to Start. |
+| **Hunt** | Flags Bluetooth trackers that stay with you over distance and time, plus rogue or spoofed access points, each with a one-tap **Hunt it** action. Hunting shows a gauge with the signal strength and a zone (Hot, Warm, Cool or Cold), with optional beeps that speed up as you get closer, and vibration. |
 | **Watchlist** | Sends a notification when a device you're watching comes into range. |
-| **History** | Past sessions grouped by day, each with a heatmap and a track view. |
+| **Sessions** | Past sessions grouped by day, each with a heatmap and a track view you can replay. |
+| **Settings** | What to collect, scan timing, alerts and geofence, hardware, export and the Windows link. |
 | **Offline maps** | Download map tiles for an area ahead of time so the map works without a data connection. |
 | **Linux engine** *(optional, root)* | Installs a Debian chroot that adds monitor-mode capture of client devices and probe requests. Without root, the app uses standard Android APIs only. |
 | **Link** | A local HTTP server (port 8777) for the Windows viewer. It's off by default, and each new computer has to be approved on the phone. |
@@ -61,11 +62,13 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 
 | | |
 | --- | --- |
-| **Live map** | The running survey on a large map, with a stats rail and the latest alert. |
-| **Devices** | Searchable device table with a details panel and **Map** and **Hunt** actions. |
-| **Hunt** | Follow a target's signal from the PC. |
-| **Analysis, Signals, Sessions** | Review and compare saved surveys. |
-| **Connection** | USB (adb), Wi-Fi or Bluetooth. |
+| **Live map** | The running survey on a large map, with a stats rail and the latest alert. The device list is a drawer under the map (Ctrl+D). |
+| **Drive dashboard** | Full-screen tiles for a laptop on the passenger seat or a second monitor (F11). New alerts turn the alert tile red and are spoken aloud. |
+| **Devices** | Searchable device table with signal bars, a details panel and **Map** and **Hunt** actions. |
+| **Hunt** | Follow a target's signal from the PC, and show the estimated position with its uncertainty ring on the map. |
+| **Sessions** | Saved surveys with a **Replay track** button that plays the GPS track on the map. |
+| **Signals, Analysis** | Every AP ever recorded, with a timeline of the sessions it was heard in, plus security and channel analysis. |
+| **Settings** | Connection (USB, Wi-Fi or Bluetooth) and a watchlist editor that syncs with the phone. |
 
 ### Web server *(optional)*
 
@@ -87,18 +90,18 @@ Get the latest build from [Releases](https://github.com/Gl33ch3r/Wardrive/releas
 
 ## Connecting the Windows viewer
 
-1. On the phone, open **Tools**, tap **Wardrive Link** and turn on **Enable link**.
+1. On the phone, open **Settings**, tap **Wardrive Link** and turn on **Enable link**.
 2. Start `WardriveViewer.exe`. It connects in this order:
    - **USB:** turn on USB debugging. The viewer sets up `adb` port forwarding itself, so `adb` must be on your `PATH`.
    - **Bluetooth:** pair the phone with the PC first.
    - **Wi-Fi:** the phone and PC must be on the same network. As a last resort, the viewer scans the local subnet for the phone.
 3. Tap **Allow** in the notification that appears on the phone.
 
-The viewer reads survey data and can start, pause or stop a survey and set a hunt target. Everything stays on your local network.
+The viewer reads survey data and can start, pause or stop a survey and set a hunt target. Everything stays on your local network. Session replay and the AP timeline need Wardrive 1.1 or later on the phone.
 
 ## Exports
 
-From **History**, a session can be exported as:
+From **Sessions**, a session can be exported as:
 
 | File | Format | Opens in |
 | --- | --- | --- |
@@ -113,7 +116,7 @@ From **History**, a session can be exported as:
 ```
 .
 ├── src/main/java/ph/gon/wardrive/   Android app (Java)
-│   └── wardrive/                    Survey, hunt, intelligence, link server, exports
+│   └── wardrive/                    Survey, drive mode, hunt, link server, exports
 ├── src/main/res/                    Layouts, strings, themes
 ├── src/test/                        Unit tests
 ├── windows/WindowsViewer/           Windows viewer (WPF, .NET 10, WebView2 map)
