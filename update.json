@@ -1,0 +1,19 @@
+{
+  "version": "1.2",
+  "tag": "v1.2",
+  "name": "Wardrive 1.2",
+  "published": "2026-12-18",
+  "notes": "A redesign that combines a field-map look, drive mode and coverage tools.\n\nAndroid\n- Topo map with contours, compass strip with MGRS grid reference, map symbols\n- Bearing and distance on every device, nearest-first sort, type chips with counts\n- Coverage hexes, session hex thumbnails, replay histogram, AP history timeline\n- Drive Mode: heading-up map, huge counts, red full-screen alerts spoken aloud\n- Hunt bearing dial with an uncertainty wedge\n- External Bluetooth GPS receiver (NMEA)\n- First-run permission checklist; in-app updates\n\nWindows viewer\n- Topo map, symbols, compass strip, coverage hexes, bearing and distance columns\n- Drive dashboard (F11) with an offline heading-up map; spoken alerts\n- Session replay, coverage map, AP timeline with an offline map inset\n- Encryption mix, busiest cell, hunt bearing dial, watchlist editor\n- In-app updates",
+  "android": {
+    "url": "https://github.com/Gl33ch3r/Wardrive/releases/download/v1.2/Wardrive-1.2.apk",
+    "name": "Wardrive-1.2.apk",
+    "size": 10792505,
+    "sha256": "8a15460fac9b600002be7aaab5c1b9e927f7e1b48426d5f1d8d493c86cc0347d"
+  },
+  "windows": {
+    "url": "https://github.com/Gl33ch3r/Wardrive/releases/download/v1.2/WardriveViewer-1.2-win-x64.exe",
+    "name": "WardriveViewer-1.2-win-x64.exe",
+    "size": 166736067,
+    "sha256": "eceea44e6b8c97b876fd26c67ab8afb136f40d6017efa29e21917ec197d2962e"
+  }
+}

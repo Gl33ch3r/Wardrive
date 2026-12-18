@@ -19,6 +19,7 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 - [Requirements](#requirements)
 - [Download](#download)
 - [Connecting the Windows viewer](#connecting-the-windows-viewer)
+- [Updates](#updates)
 - [Exports](#exports)
 - [Project layout](#project-layout)
 - [Legal](#legal)
@@ -48,13 +49,15 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 
 | | |
 | --- | --- |
-| **Survey** | Live map of Wi-Fi APs, BLE devices and cell towers with GPS positions. A one-line status bar shows the session timer, distance, GPS accuracy and live counts. The device list has signal bars and one-tap type filters with counts. |
-| **Drive Mode** | A landscape dashboard for a car mount: huge counts, a heading-up map and one big Stop button. New alerts turn the screen red and are spoken aloud. Open it with the car button next to Start. |
-| **Hunt** | Flags Bluetooth trackers that stay with you over distance and time, plus rogue or spoofed access points, each with a one-tap **Hunt it** action. Hunting shows a gauge with the signal strength and a zone (Hot, Warm, Cool or Cold), with optional beeps that speed up as you get closer, and vibration. |
+| **Survey** | A dark topo map with contour lines, a compass strip with your MGRS grid reference, and devices as map symbols (■ AP, ◆ BLE, ○ client, ◇ probe, ▲ cell). The list shows signal bars, bearing and distance, one-tap type filters with counts, and a nearest-first sort. |
+| **Coverage hexes** | Devices binned into ground hexagons (40–300 m) coloured by how many were found there. |
+| **Drive Mode** | A landscape dashboard for a car mount: huge counts, a heading-up topo map with hexes, one big Stop button. New alerts turn the screen red and are spoken aloud. |
+| **Hunt** | Trackers and rogue access points, each with **Hunt it**. Hunting shows a proximity gauge, a compass dial pointing at the estimated position with an uncertainty wedge, a distance range, and optional beeps and vibration. |
 | **Watchlist** | Sends a notification when a device you're watching comes into range. |
-| **Sessions** | Past sessions grouped by day, each with a heatmap and a track view you can replay. |
-| **Settings** | What to collect, scan timing, alerts and geofence, hardware, export and the Windows link. |
-| **Offline maps** | Download map tiles for an area ahead of time so the map works without a data connection. |
+| **Sessions** | Past sessions with hex-coverage thumbnails, track replay with a new-devices-per-minute histogram, and access-point history timelines. |
+| **External GPS** | Use a paired Bluetooth GPS receiver (NMEA over SPP) instead of the phone's GPS. |
+| **Offline maps** | Save map tiles for an area, framed on a grid with references at the corners. |
+| **Updates** | Checks GitHub for a newer release, shows what's new, then downloads and verifies the APK. |
 | **Linux engine** *(optional, root)* | Installs a Debian chroot that adds monitor-mode capture of client devices and probe requests. Without root, the app uses standard Android APIs only. |
 | **Link** | A local HTTP server (port 8777) for the Windows viewer. It's off by default, and each new computer has to be approved on the phone. |
 
@@ -62,13 +65,13 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 
 | | |
 | --- | --- |
-| **Live map** | The running survey on a large map, with a stats rail and the latest alert. The device list is a drawer under the map (Ctrl+D). |
-| **Drive dashboard** | Full-screen tiles for a laptop on the passenger seat or a second monitor (F11). New alerts turn the alert tile red and are spoken aloud. |
-| **Devices** | Searchable device table with signal bars, a details panel and **Map** and **Hunt** actions. |
-| **Hunt** | Follow a target's signal from the PC, and show the estimated position with its uncertainty ring on the map. |
-| **Sessions** | Saved surveys with a **Replay track** button that plays the GPS track on the map. |
-| **Signals, Analysis** | Every AP ever recorded, with a timeline of the sessions it was heard in, plus security and channel analysis. |
-| **Settings** | Connection (USB, Wi-Fi or Bluetooth) and a watchlist editor that syncs with the phone. |
+| **Live map** | The running survey on a topo map with map symbols, a compass strip, coverage hexes and a stats rail. The device list is a drawer under the map (Ctrl+D). |
+| **Drive dashboard** | Full-screen tiles and a heading-up map for a laptop or second monitor (F11). The map works offline. New alerts are spoken aloud. |
+| **Devices** | Searchable device table with signal bars, bearing and distance, a details panel and **Map** and **Hunt** actions. |
+| **Hunt** | Follow a target's signal from the PC, with a bearing dial and the estimated position on the map. |
+| **Sessions** | Saved surveys with hex-coverage thumbnails, a coverage map, a new-devices histogram and track replay. |
+| **Signals, Analysis** | Every AP ever recorded with an offline map inset and a session timeline, plus security posture, encryption mix, busiest cell and channel load. |
+| **Settings** | Connection (USB, Wi-Fi or Bluetooth), map options, a watchlist editor that syncs with the phone, and update checks. |
 
 ### Web server *(optional)*
 
@@ -83,7 +86,7 @@ Wardrive maps the Wi-Fi access points, Bluetooth devices and cell towers around 
 
 ## Download
 
-Get the latest build from [Releases](https://github.com/Gl33ch3r/Wardrive/releases/latest):
+Get the latest build from [Releases](https://github.com/Gl33ch3r/Wardrive/releases/latest). From 1.2 on, both apps check for updates themselves and offer to install them.
 
 - **Android:** `Wardrive-<version>.apk`. Install it on the phone, or run `adb install -r Wardrive-<version>.apk`.
 - **Windows:** `WardriveViewer-<version>-win-x64.exe`. Download and run it. It's a single file and needs no .NET install.
@@ -98,6 +101,13 @@ Get the latest build from [Releases](https://github.com/Gl33ch3r/Wardrive/releas
 3. Tap **Allow** in the notification that appears on the phone.
 
 The viewer reads survey data and can start, pause or stop a survey and set a hunt target. Everything stays on your local network. Session replay and the AP timeline need Wardrive 1.1 or later on the phone.
+
+## Updates
+
+Both apps read [`update.json`](update.json) in this repository to find the newest release. It lists the version, release notes and, for each app, the download URL, size and SHA-256. A download whose hash doesn't match is discarded.
+
+- **Android:** a popup offers the update; Android asks once for permission to install updates from Wardrive.
+- **Windows:** a popup offers the update; the viewer downloads the new exe, closes, swaps it in and restarts.
 
 ## Exports
 
